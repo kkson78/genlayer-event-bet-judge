@@ -1,0 +1,597 @@
+{
+  "address": "0x6580d90507D937F05B85B710A0CfaeaEa6935dB8",
+  "deployments": [
+    {
+      "address": "0x6580d90507D937F05B85B710A0CfaeaEa6935dB8",
+      "challenge_period_seconds": 3600,
+      "deploy_tx": "0x20e38984e46c4638178382c18673c67531222dd180e393fc725179171e2b7e74",
+      "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "note": "period 3600 (default 1h) main deployment",
+      "result": 1,
+      "status": "FINALIZED"
+    },
+    {
+      "address": "0x081f7AC6D18D38E7a980980823826751d0F079D7",
+      "challenge_period_seconds": 300,
+      "deploy_tx": "0x1291cb65936fa6f5f84b90bb253e24a624e91b6fafdd339207c71b89f6766e89",
+      "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "result": 1,
+      "status": "ACCEPTED"
+    }
+  ],
+  "txs": [
+    {
+      "args": [
+        "1000"
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AmV4aXRfY29kZSAx",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xc63ebc030da85370fcddb8d3fba5ea9c79a3772ae30fb23c6f045d23ea3cbef1"
+    },
+    {
+      "args": [
+        "1000"
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AmV4aXRfY29kZSAx",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x493579ce6d7215ed5b1acb34cd8ad156c12260c5da413e76cbc6b0730ed4bc30"
+    },
+    {
+      "args": [
+        1000
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AME+",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xf59dd211bd494838872765330eef4263747df76995db52941a670c6cfce7ae18"
+    },
+    {
+      "args": [
+        1000
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AME+",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xaeb95a6522fb82d8c8dac0ad14f949606e09e65b21bd818b94d1be8286bfa294"
+    },
+    {
+      "args": [
+        "Verification bet: example domains are reserved for documentation use",
+        "Example.com and example.org are IANA-reserved documentation domains",
+        "Those domains are ordinary live commercial websites",
+        100,
+        "https://example.com",
+        "Primary source 1: example.com landing page"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AAk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x9478d57b2ac4f03079b1b85b088c6a508dbb8c7e16df688a6e65b363084a094d"
+    },
+    {
+      "args": [
+        1,
+        "https://example.org",
+        "Primary source 2: example.org landing page"
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xf99e5a8ce45ec679f50afafa55b647b556a3180cec9314f012b08ac9bc777058"
+    },
+    {
+      "args": [
+        1,
+        "https://example.net",
+        "Primary source 3: example.net"
+      ],
+      "fn": "submit_evidence",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ABk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x60aabccf541902670fa43e67bbf2beb7727d232a0f1225bb6681c1158d3ed5ef"
+    },
+    {
+      "args": [
+        1,
+        "https://www.iana.org/domains/reserved",
+        "Primary source 4: IANA reserved domains page"
+      ],
+      "fn": "submit_evidence",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ACE=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x1f948a8414326da5756c393661ab7f507eb33afcbc0197f95bf1a3bac26067b9"
+    },
+    {
+      "args": [
+        1,
+        "https://www.iana.org/help/example-domains",
+        "Primary source 5: IANA example domains help"
+      ],
+      "fn": "submit_evidence",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ACk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x5875ff2df57c3e665a8277b7beaed47c18b6faf4d6843bbd779d766f6e9919e1"
+    },
+    {
+      "args": [
+        1,
+        "https://www.rfc-editor.org/rfc/rfc2606.txt",
+        "Primary source 6: RFC 2606 reserved domains"
+      ],
+      "fn": "submit_evidence",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADE=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x83f41d70502e5f2eb547f376254725eee59a5583b9ff306ce53af36cfd8b00d2"
+    },
+    {
+      "args": [
+        1,
+        "https://www.w3.org/TR/html52/",
+        "Seventh primary submission (should be rejected)"
+      ],
+      "fn": "submit_evidence",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AVByaW1hcnkgZXZpZGVuY2UgbGltaXQgKDYpIHJlYWNoZWQgZm9yIGJldCAjMS4gQWRkaXRpb25hbCBzdWJtaXNzaW9ucyBtdXN0IGdvIHRocm91Z2ggY2hhbGxlbmdlX3ZlcmRpY3Qu",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x78e2b16fe46de78b4b4bebfcd56caca4a25cad2f57a3fe48d047d89792fa11a1"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AERQTEFZRVJfQQ==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x398ed7a54e0ae1b3da28e908e634a49fd70a1b35e3169776a1a66202f41f3f44"
+    },
+    {
+      "args": [
+        1,
+        "https://www.rfc-editor.org/rfc/rfc6761.txt",
+        "RFC 6761 defines special-use domain names and is the counter-evidence for this rebuttal."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AFRDSEFMTEVOR0VE",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xf611f756a6fc02268b8b11967155aa39fdeec836b227a8b494bb9b9f7001c67f"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "resolve_challenge",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AIwCU0VUVExFRDpQTEFZRVJfQTpvdmVydHVybmVkPUZhbHNl",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xb3e333e82374a4a04b4a28ea432caa9825468d428f196c9705754088eb66b278"
+    },
+    {
+      "args": [
+        "Verification bet 2: unilateral finalization must respect the challenge period",
+        "The challenge period blocks early finalization",
+        "Anyone can finalize a proposal immediately",
+        100,
+        "https://example.com",
+        "Primary source for bet 2"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ABE=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x0f2501f7463fcfe807a0a246c22ed62218cb725c6b44da369802a18fa44be78f"
+    },
+    {
+      "args": [
+        2,
+        "https://example.org",
+        "Counter source for bet 2"
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xc2ce5676c5328d231325558c7e2490e6a5728841d0e15fe8e4340ce912df4708"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AGRJTkNPTkNMVVNJVkU=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x8fa6957209e17c49189a740973a8c9a0e6220d05670f7f3663f5ca519185fa0e"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AUNoYWxsZW5nZSBwZXJpb2QgaXMgc3RpbGwgb3BlbjogMzU4NSBzZWNvbmRzIHJlbWFpbiAoZGVhZGxpbmU9MTc5NzE3NzkwMywgbm93PTE3OTcxNzQzMTgpLiBUaGUgY291bnRlcnBhcnR5IG11c3QgY29uc2VudCB3aXRoIGFjY2VwdF9wcm9wb3NlZF92ZXJkaWN0LCBvciBmaW5hbGl6ZSBhZnRlciB0aGUgZGVhZGxpbmUu",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x22ea84e55f16f321a3747c3a43eca75094aab1aaed7b376219430f56dcd56ac2"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "accept_proposed_verdict",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUkVGVU5ERUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xe7e07f948a496c5871859e00d5d75a340aef8e6524c391ec53f49f809ac698c8"
+    },
+    {
+      "args": [
+        500
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKEf",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x9e77ef141217661835b2bb615b4ac82005250cd882ad86d217bdda142d778b8f"
+    },
+    {
+      "args": [
+        500
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKEf",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xf6c62493fb9c4e647060cf1904cdb10ebabe7fa40f5ac008d4f797306403c055"
+    },
+    {
+      "args": [
+        "Verification bet 3: challenge period expiry allows finalization",
+        "A proposed verdict becomes finalizable after the challenge period",
+        "A proposal can never be finalized",
+        100,
+        "https://example.com",
+        "Source 1"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AAk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x5a4467a2453f0e4be7226e69edbf70ad7f567fd3b975c104881da446435de369"
+    },
+    {
+      "args": [
+        1,
+        "https://example.org",
+        "Source 2"
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xc48aa2f4d778a0027899cb37db8dd35b728f68b77be175bcf9c23f4e1826d486"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AGRJTkNPTkNMVVNJVkU=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x46a3bb5dfc074ad21db3b1eeb8004215b61daa73df271c0cf0c3a37335fbcb81"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AUNoYWxsZW5nZSBwZXJpb2QgaXMgc3RpbGwgb3BlbjogMjg2IHNlY29uZHMgcmVtYWluIChkZWFkbGluZT0xNzk3MTc0NjkxLCBub3c9MTc5NzE3NDQwNSkuIFRoZSBjb3VudGVycGFydHkgbXVzdCBjb25zZW50IHdpdGggYWNjZXB0X3Byb3Bvc2VkX3ZlcmRpY3QsIG9yIGZpbmFsaXplIGFmdGVyIHRoZSBkZWFkbGluZS4=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x79ae9044102d9657805a6641fd1bf5b399d59370b02070a738861ec4095b5e9f"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AUNoYWxsZW5nZSBwZXJpb2QgaXMgc3RpbGwgb3BlbjogMTggc2Vjb25kcyByZW1haW4gKGRlYWRsaW5lPTE3OTcxNzQ2OTEsIG5vdz0xNzk3MTc0NjczKS4gVGhlIGNvdW50ZXJwYXJ0eSBtdXN0IGNvbnNlbnQgd2l0aCBhY2NlcHRfcHJvcG9zZWRfdmVyZGljdCwgb3IgZmluYWxpemUgYWZ0ZXIgdGhlIGRlYWRsaW5lLg==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x359e2404ca02a6fa32a8d8439198dae077ab3dcf3dd8c06d1ea13e7bdc4313fd"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUkVGVU5ERUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xa61d4d51df4273f69af2bcda228660a80495e3898cec1df486b22fb70fd6d57d"
+    }
+  ]
+}

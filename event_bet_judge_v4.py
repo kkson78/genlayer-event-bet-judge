@@ -2,6 +2,7 @@
 
 from genlayer import *
 import json
+from datetime import datetime, timezone
 
 
 STATUS_OPEN = "OPEN"
@@ -13,10 +14,23 @@ STATUS_REFUNDED = "REFUNDED"
 STATUS_CANCELLED = "CANCELLED"
 
 VALID_VERDICTS = ("PLAYER_A", "PLAYER_B", "DRAW", "INCONCLUSIVE")
-MAX_EVIDENCE_PER_BET = 6
+
+# Evidence capacity is split by kind so that a rebuttal can always be filed:
+# primary evidence is capped on its own, and the challenge (rebuttal) slots are
+# reserved and can never be consumed by primary submissions.
+MAX_PRIMARY_EVIDENCE_PER_BET = 6
+MAX_CHALLENGE_EVIDENCE_PER_BET = 2
+MAX_EVIDENCE_PER_BET = MAX_PRIMARY_EVIDENCE_PER_BET + MAX_CHALLENGE_EVIDENCE_PER_BET
+
 MAX_DEPOSIT_PER_TX = 1000000
 MIN_CHALLENGE_BOND = 10
 CHALLENGE_BOND_PERCENT = 25
+
+# A proposed verdict can only be finalized unilaterally once this period has
+# elapsed. The losing side may instead consent early via accept_proposed_verdict.
+DEFAULT_CHALLENGE_PERIOD_SECONDS = 3600
+MIN_CHALLENGE_PERIOD_SECONDS = 300
+MAX_CHALLENGE_PERIOD_SECONDS = 2592000
 
 
 class EventBetJudge(gl.Contract):
@@ -26,7 +40,9 @@ class EventBetJudge(gl.Contract):
     - Multi-bet registry with escrow accounting (deposit, lock, payout, refund, bond slashing)
     - Strict state machine: OPEN -> LOCKED -> PROPOSED -> CHALLENGED -> SETTLED / REFUNDED / CANCELLED
     - Multi-source evidence submission with URL validation and deduplication
+    - Primary evidence capacity (6) is separate from reserved rebuttal capacity (2)
     - Optimistic challenge mechanism requiring a locked bond and new counter-evidence
+    - Proposed verdicts are final only after a challenge period (or counterparty consent)
     """
 
     owner: str
@@ -56,6 +72,11 @@ class EventBetJudge(gl.Contract):
     bet_challenge_overturned: TreeMap[u256, bool]
     bet_payout_amount: TreeMap[u256, u256]
     bet_slashed_bond: TreeMap[u256, u256]
+    bet_proposer: TreeMap[u256, str]
+    bet_proposed_at: TreeMap[u256, u256]
+    bet_challenge_deadline: TreeMap[u256, u256]
+
+    challenge_period_seconds: u256
 
     # Multi-source evidence storage (keyed by "{bet_id}:{index}")
     evidence_counts: TreeMap[u256, u256]
@@ -65,12 +86,19 @@ class EventBetJudge(gl.Contract):
     evidence_submitter: TreeMap[str, str]
     evidence_is_challenge: TreeMap[str, bool]
 
-    def __init__(self):
+    def __init__(self, challenge_period_seconds: u256):
+        period = int(challenge_period_seconds)
+        if period < MIN_CHALLENGE_PERIOD_SECONDS or period > MAX_CHALLENGE_PERIOD_SECONDS:
+            raise gl.vm.UserError(
+                f"Challenge period must be between {MIN_CHALLENGE_PERIOD_SECONDS} and "
+                f"{MAX_CHALLENGE_PERIOD_SECONDS} seconds."
+            )
         self.owner = gl.message.sender_address.as_hex.lower()
         self.bet_count = u256(0)
         self.total_settled_volume = u256(0)
         self.total_challenges = u256(0)
         self.total_overturned = u256(0)
+        self.challenge_period_seconds = u256(period)
 
     # ------------------------------------------------------------------
     # Internal Escrow & Validation Helpers
@@ -137,6 +165,22 @@ class EventBetJudge(gl.Contract):
             return int(self.evidence_counts[key])
         return 0
 
+    def _count_evidence_by_kind(self, bet_id: int):
+        """Returns (primary_count, challenge_count) for a bet."""
+        primary = 0
+        challenge = 0
+        count = self._get_evidence_count(bet_id)
+        for i in range(count):
+            ekey = self._ev_key(bet_id, i)
+            if ekey in self.evidence_is_challenge and bool(self.evidence_is_challenge[ekey]):
+                challenge += 1
+            else:
+                primary += 1
+        return primary, challenge
+
+    def _now(self) -> int:
+        """Deterministic transaction time: the same value on every validator."""
+        return int(datetime.now(timezone.utc).timestamp())
     def _has_duplicate_url(self, bet_id: int, url: str) -> bool:
         normalized = url.strip().lower()
         count = self._get_evidence_count(bet_id)
@@ -160,9 +204,22 @@ class EventBetJudge(gl.Contract):
         if not self._is_valid_url(cleaned_url):
             raise gl.vm.UserError("Evidence URL must start with http:// or https://.")
         count = self._get_evidence_count(bet_id)
+        primary_count, challenge_count = self._count_evidence_by_kind(bet_id)
+        if is_challenge_evidence:
+            # Rebuttal capacity is reserved: full primary evidence never blocks it.
+            if challenge_count >= MAX_CHALLENGE_EVIDENCE_PER_BET:
+                raise gl.vm.UserError(
+                    f"Challenge evidence limit ({MAX_CHALLENGE_EVIDENCE_PER_BET}) reached for bet #{bet_id}."
+                )
+        else:
+            if primary_count >= MAX_PRIMARY_EVIDENCE_PER_BET:
+                raise gl.vm.UserError(
+                    f"Primary evidence limit ({MAX_PRIMARY_EVIDENCE_PER_BET}) reached for bet #{bet_id}. "
+                    "Additional submissions must go through challenge_verdict."
+                )
         if count >= MAX_EVIDENCE_PER_BET:
             raise gl.vm.UserError(
-                f"Maximum evidence limit ({MAX_EVIDENCE_PER_BET}) reached for bet #{bet_id}."
+                f"Maximum total evidence limit ({MAX_EVIDENCE_PER_BET}) reached for bet #{bet_id}."
             )
         if self._has_duplicate_url(bet_id, cleaned_url):
             raise gl.vm.UserError("Duplicate evidence URL already submitted for this bet.")
@@ -432,6 +489,9 @@ Respond strictly with a JSON object containing ONLY these two keys:
         self.bet_challenge_overturned[key] = False
         self.bet_payout_amount[key] = u256(0)
         self.bet_slashed_bond[key] = u256(0)
+        self.bet_proposer[key] = ""
+        self.bet_proposed_at[key] = u256(0)
+        self.bet_challenge_deadline[key] = u256(0)
         self.evidence_counts[key] = u256(0)
 
         if initial_evidence_url.strip() != "":
@@ -531,8 +591,13 @@ Respond strictly with a JSON object containing ONLY these two keys:
             challenge_context="",
         )
 
+        now = self._now()
+        period = int(self.challenge_period_seconds)
         self.bet_proposed_verdict[key] = result["verdict"]
         self.bet_evidence_sufficient[key] = bool(result["sufficient"])
+        self.bet_proposer[key] = sender
+        self.bet_proposed_at[key] = u256(now)
+        self.bet_challenge_deadline[key] = u256(now + period)
         self.bet_status[key] = STATUS_PROPOSED
         return result["verdict"]
 
@@ -575,6 +640,15 @@ Respond strictly with a JSON object containing ONLY these two keys:
         if sender != str(self.bet_player_a[key]) and sender != str(self.bet_player_b[key]):
             raise gl.vm.UserError("Only participating players can finalize.")
 
+        now = self._now()
+        deadline = int(self.bet_challenge_deadline[key])
+        if now < deadline:
+            raise gl.vm.UserError(
+                f"Challenge period is still open: {deadline - now} seconds remain "
+                f"(deadline={deadline}, now={now}). The counterparty must consent with "
+                "accept_proposed_verdict, or finalize after the deadline."
+            )
+
         proposed = str(self.bet_proposed_verdict[key])
         evidence_items = self._collect_evidence_list(bet_id)
         confirm_result = self._run_ai_adjudication(
@@ -604,6 +678,14 @@ Respond strictly with a JSON object containing ONLY these two keys:
             raise gl.vm.UserError("Only PROPOSED verdicts can be challenged.")
         if sender != str(self.bet_player_a[key]) and sender != str(self.bet_player_b[key]):
             raise gl.vm.UserError("Only participating players can challenge a verdict.")
+        if sender == str(self.bet_proposer[key]):
+            raise gl.vm.UserError("The proposer cannot challenge their own proposed verdict.")
+        now = self._now()
+        deadline = int(self.bet_challenge_deadline[key])
+        if now >= deadline:
+            raise gl.vm.UserError(
+                f"Challenge period has expired (deadline={deadline}, now={now})."
+            )
         if len(rebuttal.strip()) < 10:
             raise gl.vm.UserError("Rebuttal must be at least 10 characters.")
 
@@ -695,6 +777,7 @@ Respond strictly with a JSON object containing ONLY these two keys:
     @gl.public.view
     def get_bet(self, bet_id: int) -> str:
         key = self._require_bet_key(bet_id)
+        primary_count, challenge_count = self._count_evidence_by_kind(bet_id)
         return json.dumps(
             {
                 "bet_id": bet_id,
@@ -709,6 +792,14 @@ Respond strictly with a JSON object containing ONLY these two keys:
                 "final_verdict": str(self.bet_final_verdict[key]),
                 "evidence_sufficient": bool(self.bet_evidence_sufficient[key]),
                 "evidence_count": self._get_evidence_count(bet_id),
+                "primary_evidence_count": primary_count,
+                "challenge_evidence_count": challenge_count,
+                "max_primary_evidence": MAX_PRIMARY_EVIDENCE_PER_BET,
+                "max_challenge_evidence": MAX_CHALLENGE_EVIDENCE_PER_BET,
+                "proposer": str(self.bet_proposer[key]),
+                "proposed_at": int(self.bet_proposed_at[key]),
+                "challenge_deadline": int(self.bet_challenge_deadline[key]),
+                "challenge_period_seconds": int(self.challenge_period_seconds),
                 "challenge_bond": int(self.bet_challenge_bond[key]),
                 "challenger": str(self.bet_challenger[key]),
                 "challenge_reason": str(self.bet_challenge_reason[key]),
@@ -732,5 +823,8 @@ Respond strictly with a JSON object containing ONLY these two keys:
                 "total_settled_volume": int(self.total_settled_volume),
                 "total_challenges": int(self.total_challenges),
                 "total_overturned": int(self.total_overturned),
+                "challenge_period_seconds": int(self.challenge_period_seconds),
+                "max_primary_evidence": MAX_PRIMARY_EVIDENCE_PER_BET,
+                "max_challenge_evidence": MAX_CHALLENGE_EVIDENCE_PER_BET,
             }
         )
