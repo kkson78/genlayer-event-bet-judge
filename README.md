@@ -36,7 +36,7 @@ Now:
 - `propose_verdict` stores `bet_proposer`, `bet_proposed_at` and `bet_challenge_deadline`, all exposed by `get_bet`.
 - `finalize_uncontested` reverts with a `gl.vm.UserError` while the deadline is open ("Challenge period is still open: N seconds remain … The counterparty must consent with accept_proposed_verdict, or finalize after the deadline.").
 - `challenge_verdict` reverts after the deadline, and the proposer cannot challenge their own proposal.
-- `accept_proposed_verdict` remains the early-settlement path, and still requires the losing side (or either side on a draw/inconclusive verdict) to consent.
+- `accept_proposed_verdict` remains the early-settlement path and requires the losing side to consent (revision 3 below tightens the draw/inconclusive case so that only the counterparty — never the proposer — may consent).
 - Time is read deterministically inside the VM (`datetime.now(timezone.utc)`), which every validator pins to the transaction timestamp, so the checks are consensus-safe.
 
 ## Revision 3: the proposer can no longer settle a DRAW / INCONCLUSIVE proposal alone (2026-12-17 review)
