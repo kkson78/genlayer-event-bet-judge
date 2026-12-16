@@ -623,9 +623,20 @@ Respond strictly with a JSON object containing ONLY these two keys:
                     "Player A must confirm acceptance of a PLAYER_B verdict."
                 )
         else:
+            # DRAW / INCONCLUSIVE refunds both stakes and ends the bet, so it must
+            # never be a unilateral decision by the side that proposed it: the
+            # proposer could otherwise void the bet before the counterparty has any
+            # chance to challenge. Only the counterparty's consent settles early;
+            # the proposer must wait out the challenge period (finalize_uncontested).
             if sender != player_a and sender != player_b:
                 raise gl.vm.UserError(
                     "Only participating players can confirm refund settlement."
+                )
+            if sender == str(self.bet_proposer[key]):
+                raise gl.vm.UserError(
+                    "Proposer cannot unilaterally accept a DRAW/INCONCLUSIVE proposal; "
+                    "the counterparty must consent with accept_proposed_verdict, or "
+                    "finalize after the challenge deadline."
                 )
 
         final_status = self._settle_bet(key, proposed, overturned=False)

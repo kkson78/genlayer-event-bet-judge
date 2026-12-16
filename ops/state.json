@@ -17,8 +17,21 @@
       "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
       "result": 1,
       "status": "ACCEPTED"
+    },
+    {
+      "address": "0x9f09B4D22d7eb6a31cfF4014d5616599Ba3F9D2d",
+      "challenge_period_seconds": 3600,
+      "deploy_tx": "0xb710c24e39724f0cd3f1a3be7b7cfb766d710ceba6750fc4a306d1b044e72fea",
+      "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "result": 1,
+      "status": "ACCEPTED"
     }
   ],
+  "pending_deploy": {
+    "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+    "period": 3600,
+    "tx": "0xb710c24e39724f0cd3f1a3be7b7cfb766d710ceba6750fc4a306d1b044e72fea"
+  },
   "txs": [
     {
       "args": [
@@ -592,6 +605,450 @@
         }
       },
       "tx": "0xa61d4d51df4273f69af2bcda228660a80495e3898cec1df486b22fb70fd6d57d"
+    },
+    {
+      "args": [
+        1000
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AME+",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x31d81bb2415f79ba1712363e90fc28b0a13cad4eb2b1dfe61bb183c0f0d2fe64"
+    },
+    {
+      "args": [
+        1000
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AME+",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xa329577082b16fe1bc64f4f9a19db1178086ec3e976e0486c30e42da523959d4"
+    },
+    {
+      "args": [
+        "Test bet A: DNS-invalid evidence sources never resolve",
+        "The .invalid TLD is reserved by RFC 2606 and does not resolve",
+        "The .invalid TLD is a live commercial domain",
+        100,
+        "https://evidence-a.invalid/bet1-report",
+        "Primary source (unreachable by design)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AAk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x4b31bbeec01cf058716e9b1919c2611182f025ca13c59ebe6e093e5b487babe0"
+    },
+    {
+      "args": [
+        1,
+        "https://evidence-b.invalid/bet1-counter",
+        "Counter source (unreachable by design)"
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x6d12d49dea55d811997d7b63868b48c99969662d817b07bc82e2016d37327007"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AGRJTkNPTkNMVVNJVkU=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x11db47e3a8f6335649ee1b4f1385959687ed146b034584a165a1acc81841678a"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "accept_proposed_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AVByb3Bvc2VyIGNhbm5vdCB1bmlsYXRlcmFsbHkgYWNjZXB0IGEgRFJBVy9JTkNPTkNMVVNJVkUgcHJvcG9zYWw7IHRoZSBjb3VudGVycGFydHkgbXVzdCBjb25zZW50IHdpdGggYWNjZXB0X3Byb3Bvc2VkX3ZlcmRpY3QsIG9yIGZpbmFsaXplIGFmdGVyIHRoZSBjaGFsbGVuZ2UgZGVhZGxpbmUu",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x8b7003124052a705f68c4de26a19da0d4bde3daa7bebb56023f63ba522ca0804"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "accept_proposed_verdict",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUkVGVU5ERUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xac95456ce634aba25f16170ac510d22f31100075c7ec83f72d5854933a7d61bb"
+    },
+    {
+      "args": [
+        "Test bet B: challenge path after the proposer-consent fix",
+        "A counterparty may still challenge within the challenge period",
+        "Challenges are unnecessary",
+        100,
+        "https://evidence-c.invalid/bet2",
+        "Primary source (unreachable by design)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ABE=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x2ecbd52d85993d6c05645cdb6cefb9f4b70b755673c525686f39551fcd0b59f8"
+    },
+    {
+      "args": [
+        2,
+        "https://evidence-d.invalid/bet2",
+        "Counter source (unreachable by design)"
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x02808005414d8d98d262b2d2370e4d085edfc5ceaa7497682db277d87ac45db4"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AGRJTkNPTkNMVVNJVkU=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x069a82f521ad3f7167980b5702685c4427862941cf351035dccee931eff06c01"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AUNoYWxsZW5nZSBwZXJpb2QgaXMgc3RpbGwgb3BlbjogMzU4OSBzZWNvbmRzIHJlbWFpbiAoZGVhZGxpbmU9MTc5NzQzOTc4NCwgbm93PTE3OTc0MzYxOTUpLiBUaGUgY291bnRlcnBhcnR5IG11c3QgY29uc2VudCB3aXRoIGFjY2VwdF9wcm9wb3NlZF92ZXJkaWN0LCBvciBmaW5hbGl6ZSBhZnRlciB0aGUgZGVhZGxpbmUu",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x7489d2245ed486888eb0aeefa6f7d9d7bd5dc618beb5c35f683adcfca55ffea8"
+    },
+    {
+      "args": [
+        2,
+        "https://evidence-e.invalid/bet2-self",
+        "Proposer attempting to challenge their own proposal should be rejected."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AVRoZSBwcm9wb3NlciBjYW5ub3QgY2hhbGxlbmdlIHRoZWlyIG93biBwcm9wb3NlZCB2ZXJkaWN0Lg==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xae29f25678568bf80c4e6c5dd1bd69bee3e1529a236c791affba0b427501384b"
+    },
+    {
+      "args": [
+        2,
+        "https://evidence-f.invalid/bet2-rebuttal",
+        "Counterparty rebuttal: the proposed reading of the sources is wrong because the primary sources never loaded."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AFRDSEFMTEVOR0VE",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xfd0893e895bb8743b66e4c5c679ab6b378ab7060a6d2e63e165b9e23dc28f719"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "resolve_challenge",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ALQCUkVGVU5ERUQ6SU5DT05DTFVTSVZFOm92ZXJ0dXJuZWQ9RmFsc2U=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 5
+        }
+      },
+      "tx": "0xe47eefc07f2ec2bfd138f360d820a8c858f1ffcae39b91c818b8f6d23d52271d"
+    },
+    {
+      "args": [
+        "Test bet C: the reported exploit attempt, then the counterparty objection",
+        "The proposer can void the bet with a DRAW/INCONCLUSIVE accept",
+        "The counterparty must consent or challenge within the challenge period",
+        100,
+        "https://evidence-g.invalid/bet3",
+        "Primary source (unreachable by design)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ABk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 5
+        }
+      },
+      "tx": "0x75856199685496272caa4156dc6533de6b06f34cfa54afe3551841fc768b0a92"
+    },
+    {
+      "args": [
+        3,
+        "https://evidence-h.invalid/bet3",
+        "Counter source (unreachable by design)"
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x308794ed9e4c90970a42f9660ff89b7994cd6bdb55a0f54402647622091a7a24"
+    },
+    {
+      "args": [
+        3
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AGRJTkNPTkNMVVNJVkU=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x5b770609848c79838d258917f64dda684314cf924d5324fc352e7fa38fe23af2"
+    },
+    {
+      "args": [
+        3
+      ],
+      "fn": "accept_proposed_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AVByb3Bvc2VyIGNhbm5vdCB1bmlsYXRlcmFsbHkgYWNjZXB0IGEgRFJBVy9JTkNPTkNMVVNJVkUgcHJvcG9zYWw7IHRoZSBjb3VudGVycGFydHkgbXVzdCBjb25zZW50IHdpdGggYWNjZXB0X3Byb3Bvc2VkX3ZlcmRpY3QsIG9yIGZpbmFsaXplIGFmdGVyIHRoZSBjaGFsbGVuZ2UgZGVhZGxpbmUu",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xf4687c3de71551edc535f9dca7e7a98cc475e63a6f3f46b7ba0608164260eea2"
+    },
+    {
+      "args": [
+        3,
+        "https://evidence-i.invalid/bet3-rebuttal",
+        "Counterparty objection filed right after the blocked unilateral accept; the sources never loaded, so refunding on the proposer signal alone is not justified."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AFRDSEFMTEVOR0VE",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 5
+        }
+      },
+      "tx": "0x7a42e4b789400db8c958c3e40962365e359b50c3ad5f0dd83f5f459d0a9150dc"
+    },
+    {
+      "args": [
+        3
+      ],
+      "fn": "accept_proposed_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AUJldCBtdXN0IGJlIGluIFBST1BPU0VEIHN0YXRlLg==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x33ca9907920cd8a969b32c10e9f6d5d5f58e35729fe5d3dec70b866fb58c3398"
+    },
+    {
+      "args": [
+        3
+      ],
+      "fn": "resolve_challenge",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ALQCUkVGVU5ERUQ6SU5DT05DTFVTSVZFOm92ZXJ0dXJuZWQ9RmFsc2U=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xbdafd7b3ca719e37cc1b366d76684ab5a2cd051bc94e4b586044e828322ba02c"
     }
   ]
 }
