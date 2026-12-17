@@ -673,8 +673,27 @@ Respond strictly with a JSON object containing ONLY these two keys:
             ),
         )
         final_verdict = confirm_result["verdict"]
-        final_status = self._settle_bet(key, final_verdict, overturned=False)
-        return f"{final_status}:{final_verdict}"
+        if final_verdict == proposed:
+            final_status = self._settle_bet(key, final_verdict, overturned=False)
+            return f"{final_status}:{final_verdict}"
+
+        # The finality audit reached a DIFFERENT verdict than the one proposed.
+        # Settling immediately would end the bet against a side that never had a
+        # chance to contest this new outcome (e.g. PLAYER_A was proposed, the audit
+        # came back INCONCLUSIVE because no source could be fetched, and both
+        # stakes would be refunded on the spot). Instead the audit result becomes a
+        # fresh proposal, attributed to the caller, with a new challenge period so
+        # the newly affected counterparty can contest it before settlement.
+        now_after = self._now()
+        self.bet_proposed_verdict[key] = final_verdict
+        self.bet_evidence_sufficient[key] = bool(confirm_result["sufficient"])
+        self.bet_proposer[key] = sender
+        self.bet_proposed_at[key] = u256(now_after)
+        self.bet_challenge_deadline[key] = u256(
+            now_after + int(self.challenge_period_seconds)
+        )
+        self.bet_status[key] = STATUS_PROPOSED
+        return f"{STATUS_PROPOSED}:{final_verdict}"
 
     @gl.public.write
     def challenge_verdict(
