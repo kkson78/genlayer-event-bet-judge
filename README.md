@@ -224,7 +224,7 @@ Each bet below starts from a real, fetchable evidence page that states Player A'
 
 `get_protocol_stats()` after these runs: `bet_count 4`, `total_challenges 2`, `total_overturned 0`, `challenge_period_seconds 300`, `max_primary_evidence 6`, `max_challenge_evidence 2`; Player A `available 350 / locked 100`, Player B `available 450 / locked 100` (the 100 still locked on each side is bet #3).
 
-**Production deployment — same source, challenge period enforced**
+**Production deployment — the same scenario with the 3600 s period**
 
 | Step | Transaction | Result |
 | --- | --- | --- |
@@ -232,6 +232,10 @@ Each bet below starts from a real, fetchable evidence page that states Player A'
 | `create_bet` #1 / `accept_bet` #1 | `0xe30d010811be8bc37bc1038aa4bce4e4518a79a32c98d4a01ec1fcc6f19e0769` / `0x647bd4893f42f3df1c1b19a286c8e5c746b72e517837b5a0e4996d53a5a42a92` | `LOCKED` |
 | `propose_verdict` by Player A | `0xe5af4df680293676e4775d8025d8df42e44dbbb2efb24128f776f0ac5af67be7` | `PROPOSED:PLAYER_A`, `challenge_deadline = proposed_at + 3600` |
 | `finalize_uncontested` by Player B inside the period | `0x266e084f74a0a68c43bca8949f57a9a66e05880087f455ff844d55a4226d8113` | rejected: "Challenge period is still open: 3572 seconds remain (deadline=1797509647, now=1797506075). The counterparty must consent with accept_proposed_verdict, or finalize after the deadline." |
+| source removed (the branch is deleted, URL returns 404) | — | second-round fetches fail |
+| **`finalize_uncontested` by Player B after the deadline** | `0x6c21cff01ceaca66b8289f7f245499397150825b63b0b74a018f2c372cd1c517` | **`PROPOSED:INCONCLUSIVE`**; `get_bet(1)`: `status PROPOSED`, `proposed_verdict INCONCLUSIVE`, `proposer 0xc0d6…d652`, `proposed_at 1797509689`, `challenge_deadline` reset from `1797509647` to `1797513289` (a fresh 3600 s), `payout_amount 0`; balances still `locked 100` on both sides |
+| `challenge_verdict` by Player A inside the new window | `0x9b09af704f45c7f897e6b5f037b1d39839a52e6463ad798ba33376450147f728` | `CHALLENGED`, bond 25 locked (`available 375 / locked 125` for A) |
+| `resolve_challenge` | `0xb854e43170ad4e4c4cd8ec7d31f9cd399a82a1202d9e3748e6c72f49292ca8dd` | `REFUNDED:INCONCLUSIVE:overturned=False`; final balances A `475 / locked 0`, B `525 / locked 0`, `get_protocol_stats()`: `bet_count 1`, `total_challenges 1`, `challenge_period_seconds 3600` |
 
 ## API
 

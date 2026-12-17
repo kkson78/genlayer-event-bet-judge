@@ -1625,6 +1625,68 @@
         }
       },
       "tx": "0x491a3cf0748b0163a5a4ed93d4a878d1a91897fec784a259ff007977f6a95328"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUFJPUE9TRUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x6c21cff01ceaca66b8289f7f245499397150825b63b0b74a018f2c372cd1c517"
+    },
+    {
+      "args": [
+        1,
+        "https://evidence-challenge.invalid/prod-rebuttal",
+        "Player A objects inside the reopened window: the INCONCLUSIVE verdict reflects only a failed fetch of the result sheet, which named Alice Moreau as the winner."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AFRDSEFMTEVOR0VE",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x9b09af704f45c7f897e6b5f037b1d39839a52e6463ad798ba33376450147f728"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "resolve_challenge",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ALQCUkVGVU5ERUQ6SU5DT05DTFVTSVZFOm92ZXJ0dXJuZWQ9RmFsc2U=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xb854e43170ad4e4c4cd8ec7d31f9cd399a82a1202d9e3748e6c72f49292ca8dd"
     }
   ]
 }
