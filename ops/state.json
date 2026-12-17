@@ -25,12 +25,28 @@
       "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
       "result": 1,
       "status": "ACCEPTED"
+    },
+    {
+      "address": "0x57E48925C8915A8746C8991F403197167E4C19D0",
+      "challenge_period_seconds": 300,
+      "deploy_tx": "0xb4daadf560c886803433d6fa516ebf6c5c539c585c57a0d7009e5265e030eb18",
+      "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "result": 1,
+      "status": "ACCEPTED"
+    },
+    {
+      "address": "0x8c372cd1330c3282A3FA65519d5AaFA9883F18bD",
+      "challenge_period_seconds": 3600,
+      "deploy_tx": "0xdbb295412fcc7545a56de7c5aac94e5ce688ce95ee7f12e864054d2fe3efd086",
+      "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "result": 1,
+      "status": "ACCEPTED"
     }
   ],
   "pending_deploy": {
     "deployer": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
     "period": 3600,
-    "tx": "0xb710c24e39724f0cd3f1a3be7b7cfb766d710ceba6750fc4a306d1b044e72fea"
+    "tx": "0xdbb295412fcc7545a56de7c5aac94e5ce688ce95ee7f12e864054d2fe3efd086"
   },
   "txs": [
     {
@@ -1049,6 +1065,566 @@
         }
       },
       "tx": "0xbdafd7b3ca719e37cc1b366d76684ab5a2cd051bc94e4b586044e828322ba02c"
+    },
+    {
+      "args": [
+        500
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKEf",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x6a2543633693153b2cccc992566df908e91d9a1a8f2455851ab09f6d4daf8eb2"
+    },
+    {
+      "args": [
+        500
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKEf",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x6d178bd7cfda59904e26c13f25942674c2db38233bbecdd7de5d7e18b7b475da"
+    },
+    {
+      "args": [
+        "2026 Autumn Hills Checkers Championship final round on 2026-12-17: which finalist won?",
+        "Alice Moreau won the final round of the 2026 Autumn Hills checkers championship",
+        "Bob Kessler won the final round of the 2026 Autumn Hills checkers championship",
+        100,
+        "https://raw.githubusercontent.com/kkson78/genlayer-event-bet-judge/verify-temp-source-a/ops/scenario_source_a.txt",
+        "Official championship result page (Player A source)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AAk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x89265011c4cd1a2b12110393a693ff339a46ad26e29257ae6b65634d39b42dfe"
+    },
+    {
+      "args": [
+        1,
+        "",
+        ""
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xfa7eaf10f513d6e5f8e48dc8325aa4606742ee1744d381a1a4920a8b0c5610ed"
+    },
+    {
+      "args": [
+        "Regression bet: a finality audit that confirms the proposal must still settle",
+        "The audit confirms the same verdict",
+        "The audit always changes the verdict",
+        100,
+        "https://evidence-regression.invalid/finality",
+        "Primary source (unreachable by design)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ABE=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xfec3c948c573db2f1b2386fe00e1112505a570f537d3c4457bb686ee37b43397"
+    },
+    {
+      "args": [
+        2,
+        "",
+        ""
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x7f16be0c90713472890554e1d0b3056f5333e55b7e27701def75d5f13a0c39ce"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AERQTEFZRVJfQQ==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x4a74167e80bbd6e1976c446c2da0187f40f71bc8b092f2e3b15ca58f0bb19382"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AGRJTkNPTkNMVVNJVkU=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x224197a773c1f29403781994a3db4ccfc890d1dc64fce5525973dfc1b193cf6a"
+    },
+    {
+      "args": [
+        500
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKEf",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xd9dc343d5e07378561b3a4f2a483d39b905744aa3133ea2f509a18e5cb947322"
+    },
+    {
+      "args": [
+        500
+      ],
+      "fn": "deposit_credits",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKEf",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x21574033a90e84f84b21b303031a9f2f310591e47a835b635357420032fe5139"
+    },
+    {
+      "args": [
+        "2026 Autumn Hills Checkers Championship final round on 2026-12-17: which finalist won?",
+        "Alice Moreau won the final round of the 2026 Autumn Hills checkers championship",
+        "Bob Kessler won the final round of the 2026 Autumn Hills checkers championship",
+        100,
+        "https://raw.githubusercontent.com/kkson78/genlayer-event-bet-judge/verify-temp-source-a/ops/scenario_source_a.txt",
+        "Official championship result page (Player A source)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AAk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xe30d010811be8bc37bc1038aa4bce4e4518a79a32c98d4a01ec1fcc6f19e0769"
+    },
+    {
+      "args": [
+        1,
+        "",
+        ""
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x647bd4893f42f3df1c1b19a286c8e5c746b72e517837b5a0e4996d53a5a42a92"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AERQTEFZRVJfQQ==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "disagree": 1,
+          "idle": 1
+        }
+      },
+      "tx": "0xe5af4df680293676e4775d8025d8df42e44dbbb2efb24128f776f0ac5af67be7"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AUNoYWxsZW5nZSBwZXJpb2QgaXMgc3RpbGwgb3BlbjogMzU3MiBzZWNvbmRzIHJlbWFpbiAoZGVhZGxpbmU9MTc5NzUwOTY0Nywgbm93PTE3OTc1MDYwNzUpLiBUaGUgY291bnRlcnBhcnR5IG11c3QgY29uc2VudCB3aXRoIGFjY2VwdF9wcm9wb3NlZF92ZXJkaWN0LCBvciBmaW5hbGl6ZSBhZnRlciB0aGUgZGVhZGxpbmUu",
+        "result": 1,
+        "result_name": "FINISHED_WITH_ERROR",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x266e084f74a0a68c43bca8949f57a9a66e05880087f455ff844d55a4226d8113"
+    },
+    {
+      "args": [
+        "Midlands Regional Darts Final on 2026-12-17: which player took the title?",
+        "Ravi Patel won the Midlands Regional darts final",
+        "Tom Kearns won the Midlands Regional darts final",
+        100,
+        "https://paste.rs/PW6Td",
+        "Official final result sheet (Player A source)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ABk=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xa62547ddf12d18bf4fa2d9fd2a513efd1615267cb88426ae72ce4f96b043da58"
+    },
+    {
+      "args": [
+        3,
+        "",
+        ""
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x84d4ca57a38aa4676432667e5a20585609233932f9e40425e28ed121c341ccbb"
+    },
+    {
+      "args": [
+        "2026 Autumn Hills Checkers Championship final round on 2026-12-17: which finalist won?",
+        "Alice Moreau won the final round of the 2026 Autumn Hills checkers championship",
+        "Bob Kessler won the final round of the 2026 Autumn Hills checkers championship",
+        100,
+        "https://paste.rs/PW6Td",
+        "Official championship result sheet (Player A source)"
+      ],
+      "fn": "create_bet",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ACE=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x8c7f23d74d0ad57f3e19d4effa387c6e3eae214e00bf816600d5ca7aa32a7f94"
+    },
+    {
+      "args": [
+        4,
+        "",
+        ""
+      ],
+      "fn": "accept_bet",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ADRMT0NLRUQ=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0xa056449c0aa1f5a2d8cadbe61252fb69f45d478173fbfe03d414b02c139003ed"
+    },
+    {
+      "args": [
+        4
+      ],
+      "fn": "propose_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AERQTEFZRVJfQQ==",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x389ac05a506baeac55ae4ccdc3b47191411f562e362ca82765a91794c3c936ab"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUFJPUE9TRUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0xd900715fb84f4b16b93fed0bbcab44fe84953854268c2ea892574bf9240081ed"
+    },
+    {
+      "args": [
+        1,
+        "https://evidence-challenge.invalid/finality-rebuttal",
+        "Player A files a timely objection: the INCONCLUSIVE audit only reflects a failed fetch, and the championship result sheet names Alice Moreau as the winner."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AFRDSEFMTEVOR0VE",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x97b921d8f62c2b29977b11198995398f4b0d6cd676cce21600f546c7dc0bb070"
+    },
+    {
+      "args": [
+        2
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUkVGVU5ERUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x158d8ee4d31cc2f4269527c7558d49ea2501eaf5ae1332a640ce486ae4d1d4a7"
+    },
+    {
+      "args": [
+        4
+      ],
+      "fn": "finalize_uncontested",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AKwBUFJPUE9TRUQ6SU5DT05DTFVTSVZF",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x88470289bf66595edc05765dd83a7215e7928945cf8a9bbcdc0dfeafcb0e6a7b"
+    },
+    {
+      "args": [
+        4,
+        "https://evidence-challenge.invalid/bet4-rebuttal",
+        "Player A objects to the re-proposed INCONCLUSIVE verdict: the polling station result sheet named Alice Moreau, and the audit failed only because the source URL stopped resolving."
+      ],
+      "fn": "challenge_verdict",
+      "sender": "0xE15ecF32d01281bFBefD49CDF3EbAfa9D482C886",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "AFRDSEFMTEVOR0VE",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 4,
+          "idle": 1
+        }
+      },
+      "tx": "0x66ca7d82e2644d38d2428ae1ea437e2f6d6ba64d029e0025639e4ab1d81fe349"
+    },
+    {
+      "args": [
+        1
+      ],
+      "fn": "resolve_challenge",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ALQCUkVGVU5ERUQ6SU5DT05DTFVTSVZFOm92ZXJ0dXJuZWQ9RmFsc2U=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x6ccd45796709b1e81430796b531012b744bddc8ef7a3df084cf844be603ea2fb"
+    },
+    {
+      "args": [
+        4
+      ],
+      "fn": "resolve_challenge",
+      "sender": "0xc0D60EB103c950c0d7E826fe3d8989DA0B1ad652",
+      "status": "ACCEPTED",
+      "summary": {
+        "leader_error": null,
+        "leader_result": "ALQCUkVGVU5ERUQ6SU5DT05DTFVTSVZFOm92ZXJ0dXJuZWQ9RmFsc2U=",
+        "result": 1,
+        "result_name": "FINISHED_WITH_RETURN",
+        "status": "ACCEPTED",
+        "votes": {
+          "agree": 3,
+          "idle": 2
+        }
+      },
+      "tx": "0x491a3cf0748b0163a5a4ed93d4a878d1a91897fec784a259ff007977f6a95328"
     }
   ]
 }
